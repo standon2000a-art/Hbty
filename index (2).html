@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabrik baroyi "oytishkem" 🎂</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Nunito:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ========== LOADING SCREEN ========== */
+    .loading-screen {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #1a0a2e, #2d1b69, #1a0a2e);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      transition: opacity 0.8s, visibility 0.8s;
+    }
+
+    .loading-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loading-screen .gift-icon {
+      font-size: 80px;
+      animation: bounce 1s infinite;
+    }
+
+    .loading-screen p {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      color: #e0b0ff;
+      letter-spacing: 2px;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* ========== ENVELOPE SECTION ========== */
+    .envelope-section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1a0a2e, #2d1b69, #0f0c29);
+      position: relative;
+      padding: 20px;
+    }
+
+    .envelope-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background:
+        radial-gradient(2px 2px at 10% 20%, #fff 50%, transparent 100%),
+        radial-gradient(2px 2px at 30% 60%, #fff 50%, transparent 100%),
+        radial-gradient(2px 2px at 50% 10%, #fff 50%, transparent 100%),
+        radial-gradient(2px 2px at 70% 80%, #fff 50%, transparent 100%),
+        radial-gradient(2px 2px at 90% 40%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 15% 90%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 85% 15%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 45% 45%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 65% 70%, #fff 50%, transparent 100%);
+      animation: twinkle 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+
+    .envelope-container {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .envelope {
+      width: 200px;
+      height: 140px;
+      background: linear-gradient(135deg, #ff6b9d, #c44569);
+      border-radius: 10px;
+      margin: 0 auto 30px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s;
+      box-shadow: 0 20px 60px rgba(255, 107, 157, 0.3);
+    }
+
+    .envelope:hover {
+      transform: scale(1.05);
+    }
+
+    .envelope::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      border-left: 100px solid transparent;
+      border-right: 100px solid transparent;
+      border-top: 70px solid #e84393;
+    }
+
+    .envelope .heart {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 35px;
+      animation: heartbeat 1.5s infinite;
+      z-index: 3;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.2); }
+    }
+
+    .envelope-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #e0b0ff;
+      margin-bottom: 20px;
+    }
+
+    .open-btn {
+      background: linear-gradient(135deg, #ff6b9d, #ee5a24);
+      color: white;
+      border: none;
+      padding: 16px 40px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 10px 40px rgba(255, 107, 157, 0.4);
+      font-family: 'Nunito', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 50px rgba(255, 107, 157, 0.6);
+    }
+
+    /* ========== MAIN CONTENT ========== */
+    .main-content {
+      display: none;
+    }
+
+    .main-content.show {
+      display: block;
+      animation: fadeInUp 1s ease;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #1a0a2e, #2d1b69);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,107,157,0.15), transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      padding: 8px 24px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      color: #e0b0ff;
+      margin-bottom: 25px;
+      border: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      line-height: 1.2;
+      margin-bottom: 15px;
+      background: linear-gradient(135deg, #fff, #ff6b9d, #e0b0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero .subtitle {
+      font-size: 1.2rem;
+      color: #c9a0dc;
+      max-width: 500px;
+      line-height: 1.8;
+      position: relative;
+      z-index: 2;
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #c9a0dc;
+      font-size: 0.8rem;
+      animation: scrollBounce 2s infinite;
+    }
+
+    .scroll-indicator span {
+      font-size: 24px;
+      margin-top: 5px;
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(10px); }
+    }
+
+    /* ========== SECTIONS ========== */
+    section {
+      padding: 80px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      display: inline-block;
+      background: rgba(255,107,157,0.15);
+      color: #ff6b9d;
+      padding: 6px 18px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 25px;
+      background: linear-gradient(135deg, #fff, #e0b0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ========== LETTER SECTION ========== */
+    .letter-section {
+      text-align: center;
+    }
+
+    .letter-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 50px 35px;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-card::before {
+      content: '"';
+      position: absolute;
+      top: 10px;
+      left: 25px;
+      font-size: 100px;
+      color: rgba(255, 107, 157, 0.1);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .letter-card p {
+      font-size: 1.1rem;
+      line-height: 2;
+      color: #d4c5e2;
+      position: relative;
+      z-index: 2;
+    }
+
+    .letter-signature {
+      margin-top: 30px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #ff6b9d;
+    }
+
+    /* ========== GALLERY ========== */
+    .gallery-section {
+      text-align: center;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 1;
+      group: true;
+    }
+
+    .gallery-item:first-child {
+      grid-column: 1 / -1;
+      aspect-ratio: 16/9;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .gallery-item .overlay {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%;
+      padding: 20px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+      font-size: 0.9rem;
+      color: #e0b0ff;
+    }
+
+    /* ========== REASONS ========== */
+    .reasons-section {
+      text-align: center;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .reason-card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 30px 20px;
+      transition: all 0.3s;
+    }
+
+    .reason-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255, 107, 157, 0.3);
+      box-shadow: 0 10px 40px rgba(255, 107, 157, 0.1);
+    }
+
+    .reason-card .icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .reason-card h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .reason-card p {
+      font-size: 0.85rem;
+      color: #a89bb5;
+      line-height: 1.5;
+    }
+
+    /* ========== WISHES ========== */
+    .wishes-section {
+      text-align: center;
+    }
+
+    .wishes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-top: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .wish-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 20px;
+      transition: all 0.3s;
+    }
+
+    .wish-item:hover {
+      border-color: rgba(255, 107, 157, 0.3);
+      transform: translateX(5px);
+    }
+
+    .wish-item .wish-icon {
+      font-size: 30px;
+      flex-shrink: 0;
+    }
+
+    .wish-item .wish-text {
+      text-align: left;
+    }
+
+    .wish-item h4 {
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .wish-item p {
+      font-size: 0.85rem;
+      color: #a89bb5;
+    }
+
+    /* ========== TIMELINE ========== */
+    .timeline-section {
+      text-align: center;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 600px;
+      margin: 30px auto 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, #ff6b9d, #e0b0ff, transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 55px;
+      padding-bottom: 35px;
+      text-align: left;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 13px;
+      top: 5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #ff6b9d;
+      box-shadow: 0 0 20px rgba(255, 107, 157, 0.5);
+    }
+
+    .timeline-item .year {
+      font-size: 0.8rem;
+      color: #ff6b9d;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .timeline-item h4 {
+      font-size: 1rem;
+      margin-bottom: 5px;
+    }
+
+    .timeline-item p {
+      font-size: 0.85rem;
+      color: #a89bb5;
+      line-height: 1.5;
+    }
+
+    /* ========== FINAL ========== */
+    .final-section {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    .final-section .cake {
+      font-size: 80px;
+      margin-bottom: 25px;
+      animation: heartbeat 2s infinite;
+    }
+
+    .final-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, #fff, #ff6b9d, #e0b0ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 15px;
+    }
+
+    .final-section p {
+      color: #c9a0dc;
+      font-size: 1.1rem;
+      max-width: 500px;
+      line-height: 1.8;
+    }
+
+    .final-hearts {
+      margin-top: 30px;
+      font-size: 30px;
+      letter-spacing: 10px;
+    }
+
+    /* ========== MUSIC BUTTON ========== */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 100;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .music-btn:hover {
+      background: rgba(255,107,157,0.3);
+    }
+
+    /* ========== FLOATING PARTICLES ========== */
+    .particles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatParticle 8s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatParticle {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ========== CONFETTI ========== */
+    .confetti-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 9998;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      animation: confettiFall 4s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(0) rotate(0deg) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(720deg) scale(0.5);
+        opacity: 0;
+      }
+    }
+
+    /* ========== SCROLL ANIMATIONS ========== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+
+      .hero .subtitle {
+        font-size: 1rem;
+      }
+
+      .section-title {
+        font-size: 1.7rem;
+      }
+
+      .letter-card {
+        padding: 35px 25px;
+      }
+
+      .letter-card p {
+        font-size: 1rem;
+      }
+
+      .reasons-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .reason-card {
+        padding: 22px 15px;
+      }
+
+      .reason-card .icon {
+        font-size: 32px;
+      }
+
+      .reason-card h3 {
+        font-size: 0.9rem;
+      }
+
+      .gallery-grid {
+        gap: 10px;
+      }
+
+      .final-section h2 {
+        font-size: 2rem;
+      }
+
+      section {
+        padding: 60px 16px;
+      }
+
+      .envelope {
+        width: 160px;
+        height: 110px;
+      }
+
+      .envelope::before {
+        border-left: 80px solid transparent;
+        border-right: 80px solid transparent;
+        border-top: 55px solid #e84393;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .hero h1 {
+        font-size: 1.9rem;
+      }
+
+      .reasons-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .reason-card {
+        padding: 18px 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="gift-icon">🎁</div>
+    <p>Tayyor shuysas</p>
+  </div>
+
+  <!-- PARTICLES -->
+  <div class="particles" id="particles"></div>
+
+  <!-- CONFETTI -->
+  <div class="confetti-container" id="confettiContainer"></div>
+
+  <!-- ============ ENVELOPE ============ -->
+  <section class="envelope-section" id="envelopeSection">
+    <div class="envelope-container">
+
+      <!-- ✏️ EDIT: Konvert ustidagi matn -->
+      <p class="envelope-text">Shumonba xatcha😂😂</p>
+
+      <div class="envelope" onclick="openEnvelope()">
+        <span class="heart">💌</span>
+      </div>
+
+      <!-- ✏️ EDIT: Tugma matni -->
+      <button class="open-btn" onclick="openEnvelope()">Zer kunet ✨</button>
+    </div>
+  </section>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <div class="main-content" id="mainContent">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+
+      <!-- ✏️ EDIT: Ustki kichik matn -->
+      <div class="hero-badge">🎂 Happy birthday to you "10 avgust"</div>
+
+      <!-- ✏️ EDIT: Asosiy sarlavha -->
+      <h1>Denrajdenetonki tabrik mukunam 💯 ba daroyet..</h1>
+
+      <!-- ✏️ EDIT: Hero qism ostidagi matn -->
+      <p class="subtitle">
+        Imro'z baroyi kimko oddiy ro'z shudagesh mumkin lekin imro'z baroyi man shumona denrajdeneton..
+        iloyim biyem-dadema saroshonba sog' salomat gardet. 🎉
+      </p>
+
+      <div class="scroll-indicator">
+        pastba gashtan giret😂
+        <span>↓</span>
+      </div>
+    </section>
+
+    <!-- ============ TABRIK XATI ============ -->
+    <section class="letter-section fade-in">
+
+      <!-- ✏️ EDIT: Bo'lim nomi -->
+      <span class="section-label">💌 Maxsus saytcha</span>
+
+
+      
+        <!-- ✏️ EDIT: Imzo -->
+        <p class="letter-signature">— A shumona uketon😁 ❤️</p>
+      </div>
+    </section>
+
+    
+    <!-- ============ chuva shumo zo'r oyti shumo 😁 ============ -->
+    <section class="reasons-section fade-in">
+
+      <!-- ✏️ EDIT: Bo'lim nomi -->
+      <span class="section-label">✨ Baroyi shumo ta'rifcho</span>
+
+    
+
+      <div class="reasons-grid">
+        <!--
+          ✏️ EDIT: Har bir kartochkadagi emoji, sarlavha va matnni o'zgartiring
+        -->
+
+        <div class="reason-card">
+          <div class="icon">💗</div>
+          <h3>Mehribon</h3>
+          
+        </div>
+
+        <div class="reason-card">
+          <div class="icon">🌸</div>
+          <h3>Xushro'</h3>
+          
+        </div>
+
+        
+        
+
+        <div class="reason-card">
+          <div class="icon">👑</div>
+          <h3>Baroyi man zo'r oyti</h3>
+        
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TILAKLAR ============ -->
+    <section class="wishes-section fade-in">
+
+      <!-- ✏️ EDIT: Bo'lim nomi -->
+      <span class="section-label">🌟 Tilak</span>
+
+      <!-- ✏️ EDIT: Bo'lim sarlavhasi -->
+      <h2 class="section-title">Baroyi shumo tilako</h2>
+
+      <div class="wishes-list">
+        <!--
+          ✏️ EDIT: Har bir tilak — emoji, sarlavha va matnni o'zgartiring
+        -->
+
+        <div class="wish-item">
+          <span class="wish-icon">🏥</span>
+          <div class="wish-text">
+            <h4>Sog'-salomat boshet</h4>
+            
+          </div>
+        </div>
+
+        <div class="wish-item">
+          <span class="wish-icon">😄</span>
+          <div class="wish-text">
+            <h4>Har ro'zi xandida gardet</h4>
+           
+          </div>
+        </div>
+
+        <div class="wish-item">
+          <span class="wish-icon">🍀</span>
+          <div class="wish-text">
+            <h4>Omad</h4>
+            
+          </div>
+        </div>
+
+        <div class="wish-item">
+          <span class="wish-icon">⭐</span>
+          <div class="wish-text">
+            <h4>Orzuyoton hammesh ro'yob shavad</h4>
+            
+          </div>
+        </div>
+
+        
+
+        <div class="wish-item">
+          <span class="wish-icon">💖</span>
+          <div class="wish-text">
+            <h4>iloyim baxtli shuda gardet</h4>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TIMELINE ============ -->
+    <section class="timeline-section fade-in">
+
+     
+      
+
+      <div class="timeline">
+        <!--
+          ✏️ EDIT: Har bir xotira — yil, sarlavha va matnni o'zgartiring
+          Qo'shimcha xotira qo'shmoqchi bo'lsangiz, .timeline-item ni nusxalab pastga qo'ying
+        -->
+
+       
+    <!-- ============ FINAL ============ -->
+    <section class="final-section fade-in">
+
+      <div class="cake">🎂</div>
+
+      <!-- ✏️ EDIT: Yakuniy sarlavha -->
+      <h2>I love you, oytishka!</h2>
+
+      <!-- ✏️ EDIT: Yakuniy matn -->
+      <p>
+        Bo yag marta denrajdenetonki oyti..
+        
+        Mon shumona nag'z mibinem⭐
+      </p>
+
+      <div class="final-hearts">💖 💜 💗 💝 💖</div>
+    </section>
+
+  </div>
+
+  <!-- MUSIC BUTTON -->
+  <!-- ✏️ EDIT: Musiqa qo'shish — src="" ichiga mp3 fayl manzilini yozing -->
+  <button class="music-btn" id="musicBtn" onclick="toggleMusic()">🎵</button>
+  <audio id="bgMusic" loop>
+    <!-- ✏️ EDIT: Musiqa fayli — src ichiga o'z mp3 faylingizni qo'ying, masalan: src="music.mp3" -->
+    <source src="" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // ========== LOADING SCREEN ==========
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('loadingScreen').classList.add('hidden');
+      }, 2500);
+    });
+
+    // ========== OPEN ENVELOPE ==========
+    function openEnvelope() {
+      document.getElementById('envelopeSection').style.display = 'none';
+      document.getElementById('mainContent').classList.add('show');
+      launchConfetti();
+
+      // Musiqa avtomatik boshlanadi
+      const music = document.getElementById('bgMusic');
+      if (music.src || music.querySelector('source').src) {
+        music.play().catch(() => {});
+      }
+    }
+
+    // ========== CONFETTI ==========
+    function launchConfetti() {
+      const container = document.getElementById('confettiContainer');
+      const colors = ['#ff6b9d', '#e0b0ff', '#ffd700', '#ff4757', '#7bed9f', '#70a1ff', '#ff6348', '#eccc68'];
+
+      for (let i = 0; i < 150; i++) {
+        setTimeout(() => {
+          const piece = document.createElement('div');
+          piece.classList.add('confetti-piece');
+          piece.style.left = Math.random() * 100 + 'vw';
+          piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+          piece.style.animationDuration = (3 + Math.random() * 3) + 's';
+          piece.style.width = (6 + Math.random() * 10) + 'px';
+          piece.style.height = (6 + Math.random() * 10) + 'px';
+
+          if (Math.random() > 0.5) {
+            piece.style.borderRadius = '50%';
+          }
+
+          container.appendChild(piece);
+
+          setTimeout(() => piece.remove(), 6000);
+        }, i * 30);
+      }
+    }
+
+    // ========== FLOATING PARTICLES ==========
+    const particlesContainer = document.getElementById('particles');
+    const emojis = ['✨', '💖', '🌸', '⭐', '💜', '🎀', '💗', '🦋'];
+
+    function createParticle() {
+      const p = document.createElement('div');
+      p.classList.add('particle');
+      p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (6 + Math.random() * 6) + 's';
+      p.style.fontSize = (14 + Math.random() * 18) + 'px';
+      particlesContainer.appendChild(p);
+
+      setTimeout(() => p.remove(), 12000);
+    }
+
+    setInterval(createParticle, 800);
+
+    // ========== SCROLL ANIMATION ==========
+    const fadeElements = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeElements.forEach(el => observer.observe(el));
+
+    // ========== MUSIC TOGGLE ==========
+    let musicPlaying = false;
+
+    function toggleMusic() {
+      const music = document.getElementById('bgMusic');
+      const btn = document.getElementById('musicBtn');
+
+      if (musicPlaying) {
+        music.pause();
+        btn.textContent = '🔇';
+        musicPlaying = false;
+      } else {
+        music.play().catch(() => {});
+        btn.textContent = '🎵';
+        musicPlaying = true;
+      }
+    }
+  </script>
+
+</body>
+</html>
